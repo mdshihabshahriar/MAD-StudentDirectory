@@ -199,3 +199,36 @@ Switch with `git checkout week-05`. The graded Lab Task of each week is not incl
 - **Department:** Computer Science, Faculty of Science and Technology, AIUB
 - **Semester:** Fall 26-27
 - **Session:** Week 7 (starter, code from Week 6)
+
+
+## Week 8 — Section 9 Graded Lab Task (10 marks)
+
+This project includes the three Section 9 features:
+
+1. **GET `/students/:id` (4 marks):** `StudentDetail` fetches the selected student's latest record from the Express server when the detail card opens. The server returns `404` JSON when the ID does not exist.
+2. **PATCH `/students/:id` (3 marks):** the detail card has an **Edit Bio** mode. It sends only `{ bio: newValue }` to the server and dispatches `UPDATE_STUDENT` after a successful response. The Express route merges only fields included in the request.
+3. **Server-side Search (3 marks):** the debounced search term is sent as `GET /students?q=term`. Express filters by student name or department. The client displays the server response rather than filtering the full list locally.
+
+### Server-side vs client-side search trade-offs
+
+- **Client-side filtering** is simple and gives immediate results after the data is loaded. However, it requires downloading the full dataset and can use more device memory for large lists. It may also show stale data until the client refreshes.
+- **Server-side filtering** sends the search term to the API, so the server returns only matching records. This is more suitable for large datasets and keeps filtering logic/data access on the server, but it requires a network request and results depend on server availability and network latency.
+
+### Run the Week 8 server
+
+Open a terminal in the project root:
+
+```bash
+cd server
+npm install
+node index.js
+```
+
+The API runs at `http://localhost:3000`. In another terminal, from the project root, run:
+
+```bash
+npm install
+npx expo start
+```
+
+For a physical phone using Expo Go, update `BASE_URL` in `services/api.ts` to your computer's LAN IP address instead of `localhost`.
